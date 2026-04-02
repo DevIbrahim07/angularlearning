@@ -1,0 +1,25 @@
+<p>attribute works!</p>
+<div class="row" [ngStyle]="{ color: textColor, 'font-size': '30px' }">
+  <div class="col-4 g" [ngStyle]="myCss">
+    <table>
+      <thead>
+        <tr>
+          <th>sr no</th>
+          <th>Name</th>
+          <th>City</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of studentList; track $index) {
+          <tr>
+            <td class="success danger" [ngClass]="item.status == true ? 'success' : 'danger'">
+              {{ $index + 1 }}
+            </td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.city }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

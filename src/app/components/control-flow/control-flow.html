@@ -1,0 +1,76 @@
+<div class="row">
+  <div class="col-3">
+    <select name="" id="" class="form-select" [(ngModel)]="selectedCast">
+      <option value="ABc">ABc cast</option>
+      <option value="cde">cde cast</option>
+      <option value="efg">efg cast</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+  <div class="col-3">
+    @if (selectedCast == 'Other') {
+      <input class="form-control" type="text" placeholder="Other Values" />
+    }
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-4">
+    @if (isStudentActive() == true) {
+      <span class="text-success">student is active</span>
+    } @else {
+      <span class="text-danger">student is deactive</span>
+    }
+  </div>
+</div>
+
+<div class="col-4">
+  <button class="btn btn-success" (click)="changeStatus(true)">make active</button>
+  <button class="btn btn-warning" (click)="changeStatus(false)">make de active</button>
+</div>
+
+<div class="row">
+  <div class="col-3">
+    <ul>
+      @for (item of cityList; track $index) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-3">
+    <ul>
+      @for (item of cityList; track $index) {
+        <textarea [value]="item"></textarea>
+      }
+    </ul>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-4">
+    <table>
+      <thead>
+        <tr>
+          <th>sr no</th>
+          <th>Name</th>
+          <th>City</th>
+          <th>status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          @for (item of studentList; track $index) {
+            <td>{{ $index + 1 }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.city }}</td>
+            {{ item.status ? 'Active' : 'deactive' }}
+            <td>{{ item.status }}</td>
+          }
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

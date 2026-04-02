@@ -1,0 +1,27 @@
+<p>signal works!</p>
+
+<p>
+  {{ courseName }}
+</p>
+
+<p>{{ user() }}</p>
+
+<p>
+  {{ admin() }}
+</p>
+
+<p>
+  {{ newAdmin() }}
+</p>
+
+<button (click)="changeDuration()">change Course duration</button>
+
+<p>
+  {{ cityList() }}
+</p>
+
+<button (click)="addCity('nagpur')">Add city</button>
+
+{{ studentObj().name }} --- {{ studentObj().city }}
+
+<button (click)="changeCity()">change City</button>

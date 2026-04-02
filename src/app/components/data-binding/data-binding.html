@@ -1,0 +1,88 @@
+<p>data-binding works!</p>
+
+<p>
+  {{ courseName }}
+  <br />
+  {{ rollNumber }}
+  <br />
+  {{ isStudent }}
+  <br />
+  {{ currDate }}
+</p>
+<p>
+  <input type="text" value="{{ rollNumber }}" />
+</p>
+
+<p>
+  <input type="text" [value]="rollNumber" />
+</p>
+<p>
+  <input type="text" [minLength]="minLength" />
+</p>
+<h3 [class]="className">demo text</h3>
+
+<table>
+  <tr>
+    <td>
+      <input type="text" [(ngModel)]="rollNumber" />
+    </td>
+  </tr>
+</table>
+{{ rollNumber }}
+<input type="text" [(ngModel)]="rollNumber" />
+<p>{{ rollNumber }}</p>
+
+<br />
+<hr />
+<p>
+  <button (click)="alertShowed()">click</button>
+  <button (click)="onClicked()">click here</button>
+</p>
+
+<p>
+  {{ addTwoNumbers(2, 3) }}
+</p>
+
+<p>pipes in angular => {{ courseName | uppercase }}</p>
+<p>lowercase pipe => {{ courseName | lowercase }}</p>
+<p>titlecase pipe => {{ courseName | titlecase }}</p>
+
+<div class="row">
+  <div class="col-3">rollNoList: {{ rollNoList | slice: 0 : 3 }}</div>
+</div>
+<div class="row">
+  <div class="col-3">rollNoList: {{ rollNoList | slice: 2 }}</div>
+</div>
+<!-- with string -->
+<div class="row">
+  <div class="col-3">with string => {{ className | slice: 0 : 3 }}</div>
+</div>
+
+<!-- with date -->
+this is current date {{ currDate }}
+<div class="row">
+  <div class="col-4">with date => {{ currDate | date }}</div>
+</div>
+<div class="row">
+  <div class="col-4">with date dd-MM-yy => {{ currDate | date: 'dd-MMM-yy' }}</div>
+</div>
+
+<!-- json pipe -->
+
+<div class="row">
+  <div class="col-4">stdObj => {{ std }}</div>
+</div>
+
+<div class="row">
+  <div class="col-4">with jsonPipe => {{ std | json }}</div>
+</div>
+
+<div class="row">
+  <div class="col-3">
+    <p>name:{{ std.name | na }}</p>
+    <p>age:{{ std.age | na }}</p>
+    <p>course:{{ std.course | na }}</p>
+    <p>email:{{ std.contact.email }}</p>
+    <p>phone:{{ std.contact.phone }}</p>
+  </div>
+</div>
